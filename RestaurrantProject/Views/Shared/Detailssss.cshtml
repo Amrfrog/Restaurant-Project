@@ -1,0 +1,51 @@
+﻿@model dynamic
+
+<div class="card shadow-sm mb-3" style="width: 20rem;">
+    <div class="card-body">
+        <h5 class="card-title text-primary">@Model.Name</h5>
+
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <p class="card-text text-muted">@Model.Description</p>
+        }
+        <p class="card-text mb-1">
+            <strong>Price:</strong> @Model.Price.ToString("C")
+        </p>
+
+        <p class="card-text mb-1">
+            <strong>Category:</strong> @(Model.category?.Name ?? "N/A")
+        </p>
+                @if (User.IsInRole("Admin"))
+        {
+            <p class="card-text mb-1">
+                <strong>CreatedAt:</strong> @(Model.CreatedAt)
+            </p>
+            <p class="card-text mb-1">
+                <strong>UpdatedAt:</strong> @(Model.UpdatedAt)
+            </p>
+        <p class="card-text mb-3">
+            <strong>Daily Orders:</strong> @Model.DailyOrderCount
+        </p>
+        }
+        <p class="card-text mb-1">
+            <strong>Available:</strong>
+            @if (Model.IsAvailable)
+            {
+                <span class="text-success">Yes ✅</span>
+            }
+            else
+            {
+                <span class="text-danger">No ❌</span>
+            }
+        </p>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="d-flex justify-content-between">
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-info text-white">Details</a>
+            <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-sm btn-warning text-white">Edit</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-sm btn-danger">Delete</a>
+        </div>
+        }
+    </div>
+</div>

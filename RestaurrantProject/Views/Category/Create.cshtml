@@ -1,0 +1,56 @@
+﻿@using RestaurrantProject.ViewModels;
+@model CrtCategoryVM
+
+<h1 class="text-center mb-4">🍴 Create New Category</h1>
+<p class="text-muted text-center">Add a new food or drink category to your restaurant menu</p>
+<hr />
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form asp-action="Create" class="card shadow p-4 border-0">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <!-- Category Name -->
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="form-label fw-bold">Category Name</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-tags-fill"></i></span>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. Appetizers, Desserts, Beverages" />
+                </div>
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <!-- Category Description -->
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label fw-bold">Category Description</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-journal-text"></i></span>
+                    <select asp-for="Description" class="form-select">
+                        <option value="">-- Select Category Type --</option>
+                        <option value="Main Dish">Main Dish</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Drinks">Drinks</option>
+                    </select>
+                </div>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            @* <!-- Optional Description -->
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label fw-bold">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Short description of this category"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div> *@
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="GetAll" class="btn btn-outline-secondary px-4">
+                    ⬅ Back to List
+                </a>
+                <button type="submit" class="btn btn-success px-4 shadow-sm">
+                    ✅ Create Category
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

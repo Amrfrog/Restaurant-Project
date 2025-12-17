@@ -1,0 +1,64 @@
+﻿@using RestaurrantProject.ViewModels;
+@model UpdateItemVM
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Update Item</h2>
+
+    <form asp-action="Update" asp-route-id="@Model.Id" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="row mb-3 align-items-center">
+
+            <div class="col-md-6">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control">
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+
+            <div class="col-md-6">
+                <label asp-for="Description" class="form-label"></label>
+                <input asp-for="Description" value="Description" class="form-control">
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+
+            <div class="col-md-6">
+                <label asp-for="Price" class="form-label"></label>
+                <input asp-for="Price" class="form-control">
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CategoryID" class="control-label"></label>
+            <select asp-for="CategoryID" asp-items="Model.categories" class="form-control">
+                <option value="">-- Select Category --</option>
+            </select>
+        </div>
+
+        <div class="form-group form-check">
+            <label class="form-check-label">
+                <input class="form-check-input" asp-for="IsAvailable" /> @Html.DisplayNameFor(model => model.IsAvailable)
+            </label>
+        </div>
+
+        <div class="form-group">
+            <input asp-for="ImageFile" type="file" class="form-control" />
+
+            @if (Model.ImagePath != null)
+            {
+                <img src="@Model.ImagePath" width="120" />
+            }
+        </div>
+        <div class="form-group mt-3">
+            <a asp-action="getall" class="btn btn-secondary">Back to List</a>
+            <input type="submit" value="Update" class="btn btn-success" />
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

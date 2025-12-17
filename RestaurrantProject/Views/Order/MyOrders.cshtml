@@ -1,0 +1,29 @@
+﻿@model Order
+
+@if (Model == null)
+{
+    <p>No active order yet.</p>
+}
+else
+{
+    <h2>Your Pending Order</h2>
+    <table class="table">
+        <tr><th>Item</th><th>Qty</th><th>Subtotal</th><th>Status</th></tr>
+        @foreach (var i in Model.orderItems)
+        {
+            <tr>
+                <td>@i.item.Name</td>
+                <td>@i.Quanitity</td>
+                <td>@i.SubTotal</td>
+                <td>@i.order.OrderStatus</td>
+            </tr>
+        }
+    </table>
+
+    <p>Total: @Model.Total</p>
+
+    <form asp-action="DeleteOrder" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button class="btn btn-danger">Cancel Order</button>
+    </form>
+}

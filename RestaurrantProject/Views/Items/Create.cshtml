@@ -1,0 +1,194 @@
+﻿@* @using RestaurrantProject.ViewModels;
+@model CrtItemVM
+
+<h1>Create New Prd</h1>
+
+<div class="row" >
+    <div class="col-md-4" >
+
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Price" class="control-label"></label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+
+            <div class="col-md-6">
+                <label asp-for="Description" class="form-label"></label>
+                <input asp-for="Description" class="form-control">
+                <span asp-validation-for="Description"  class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="CategoryID" class="control-label"></label>
+                <select asp-for="CategoryID" asp-items="Model.categories" class="form-control">
+                    <option value="">-- Select Category --</option>
+                </select>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsAvailable" /> @Html.DisplayNameFor(model => model.IsAvailable)
+                </label>
+            </div>
+
+            <input type="file" asp-for="ImageFile" class="form-control" />
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+            <div class="form-group mt-3">
+                <a asp-action="getall" class="btn btn-secondary">Back to List</a>
+                <input type="submit" value="Create" class="btn btn-success" />
+            </div>
+        </form>
+       
+
+    </div>
+</div>
+
+ @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} *@ 
+
+@using RestaurrantProject.ViewModels;
+@model CrtItemVM
+
+@{
+    ViewData["Title"] = "Create New Item";
+}
+
+<style>
+    /* 1. Page Background and Centering */
+    html, body {
+        background-color: #f7f9fc; /* Light background */
+    }
+
+    .create-wrapper {
+        max-width: 700px; /* Constrain the form width */
+        margin: 40px auto; /* Center the container horizontally */
+        padding: 40px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    /* 2. Form Group Styling */
+    .form-group-item {
+        margin-bottom: 20px;
+        padding-bottom: 5px; /* Extra space below inputs */
+    }
+
+    /* 3. Input Styling */
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px 15px;
+    }
+
+    /* Highlight required labels (optional, based on your CSS framework) */
+    .control-label:after {
+        content: "*";
+        color: #dc3545; /* Bootstrap danger color */
+        margin-left: 5px;
+    }
+
+    /* 4. Button Styling */
+    .btn-success {
+        padding: 10px 25px;
+        font-weight: 600;
+        border-radius: 8px;
+    }
+
+    .btn-secondary {
+        padding: 10px 25px;
+        font-weight: 600;
+        border-radius: 8px;
+    }
+
+    /* 5. Fade-in Animation */
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="create-wrapper">
+    <h1 class="text-center mb-5 fw-bold text-dark">➕ Create New Menu Item</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <form asp-action="Create" enctype="multipart/form-data">
+
+                <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+                <div class="form-group-item">
+                    <label asp-for="Name" class="control-label">Item Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g., Signature Burger Deluxe" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group-item">
+                    <label asp-for="Price" class="control-label">Price ($)</label>
+                    <input asp-for="Price" class="form-control" placeholder="e.g., 12.99" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+
+                <div class="form-group-item">
+                    <label asp-for="Description" class="control-label">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="3" placeholder="A brief, engaging description of the item..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-6 form-group-item">
+                        <label asp-for="CategoryID" class="control-label">Category</label>
+                        <select asp-for="CategoryID" asp-items="Model.categories" class="form-select">
+                            <option value="">-- Select Category --</option>
+                        </select>
+                        <span asp-validation-for="CategoryID" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 form-group-item d-flex align-items-center pt-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="IsAvailableSwitch" asp-for="IsAvailable" />
+                            <label class="form-check-label ms-2" for="IsAvailableSwitch">@Html.DisplayNameFor(model => model.IsAvailable) (Toggle Availability)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="mt-2 mb-4" />
+
+                <div class="form-group-item">
+                    <label asp-for="ImageFile" class="control-label">Item Image (Required)</label>
+                    <input type="file" asp-for="ImageFile" class="form-control" />
+                    <span asp-validation-for="ImageFile" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mt-5 text-center">
+                    <a asp-action="getall" class="btn btn-secondary me-3">← Back to List</a>
+                    <input type="submit" value="Create Item" class="btn btn-success" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* The scripts section should be uncommented in your final file to ensure validation works *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

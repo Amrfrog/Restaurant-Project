@@ -1,0 +1,47 @@
+﻿@model List<Order>
+
+<h2>All Orders</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Customer</th>
+            <th>Status</th>
+            <th>Type</th>
+            <th>Total</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.Id</td>
+                <td>@o.CustomerName</td>
+                <td>@o.OrderStatus</td>
+                <td>@o.OrderType</td>
+                <td>@o.Total</td>
+                <td>@o.CreatedAt.ToLocalTime()</td>
+                <td>
+                    <a asp-action="OrderDetails" asp-route-id="@o.Id" class="btn btn-sm btn-primary">Details</a>
+                    <a asp-action="Update" asp-route-id="@o.Id" class="btn btn-warning btn-sm">Edit</a>
+
+
+                    <form asp-action="DeleteOrderAdmin" asp-route-id="@o.Id" method="post" style="display:inline">
+                        <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Are you sure you want to delete this order?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

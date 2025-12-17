@@ -1,0 +1,280 @@
+﻿@* @using MyRestaurrant.ViewModels
+@model List<CartitemVM>
+
+<h2>Your Cart</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>SubTotal</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+
+                <td>
+                    <form asp-action="UpdateQuantity" method="post" class="d-flex align-items-center">
+                        <input type="hidden" name="id" value="@item.ItemId" />
+                        <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control w-50" />
+                        <button type="submit" class="btn btn-sm btn-primary ms-2">Update</button>
+                    </form>
+                </td>
+
+                <td>@item.Price.ToString("C")</td>
+
+                <td>@(item.Price* item.Quantity)</td>
+
+                <td>
+                    <a asp-action="Remove" asp-route-id="@item.ItemId" class="btn btn-sm btn-danger">Remove</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Total: @ViewBag.Total.ToString("C")</h3>
+
+<hr />
+
+<!-- ✅ Checkout Form (SEPARATE FORM) -->
+<form asp-controller="Cart" asp-action="Checkout" method="post">
+
+    <div class="mb-3">
+        <label for="orderType" class="form-label fw-bold">Select Order Type:</label>
+        <select id="orderType" name="orderType" class="form-select w-50">
+            <option value="">-- Choose Order Type --</option>
+            <option value="Delivery">Delivery</option>
+            <option value="DineIn">Dine In</option>
+            <option value="Takeaway">Takeaway</option>
+        </select>
+    </div>
+
+    <div id="addressField" class="mb-3" style="display:none;">
+        <label class="form-label fw-bold">Delivery Address:</label>
+        <input type="text" name="address" class="form-control w-50" placeholder="Enter your delivery address" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Checkout</button>
+
+</form>
+
+@section Scripts {
+    <script>
+        document.getElementById("orderType").addEventListener("change", function () {
+            var addressField = document.getElementById("addressField");
+            addressField.style.display = this.value === "Delivery" ? "block" : "none";
+        });
+    </script>
+} *@
+
+@using MyRestaurrant.ViewModels
+@model List<CartitemVM>
+
+<style>
+    /* 1. Page Background and Centering */
+    html, body {
+        background-color: #f7f9fc; /* Light background for the page */
+    }
+
+    .cart-wrapper {
+        max-width: 900px; /* Constrain the main content width */
+        margin: 40px auto; /* Center the container horizontally */
+        padding: 40px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    /* 2. Table Styling for Cart Items */
+    .cart-table {
+        margin-bottom: 25px;
+    }
+
+        .cart-table thead th {
+            border-bottom: 2px solid #adb5bd;
+            font-weight: 600;
+            color: #495057;
+            padding-bottom: 15px;
+        }
+
+        /* Emphasize SubTotal */
+        .cart-table tbody td:nth-child(4) {
+            font-weight: 700;
+            color: #28a745; /* Green for cost */
+            font-size: 1.1em;
+        }
+
+        /* Center text in Qty column */
+        .cart-table tbody td:nth-child(2) {
+            text-align: center;
+        }
+
+    /* 3. Quantity Input/Update Form */
+    .quantity-form {
+        display: flex;
+        align-items: center;
+        justify-content: center; /* Center the form elements */
+    }
+
+        .quantity-form .form-control {
+            width: 60px !important;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        .quantity-form .btn-update {
+            min-width: 70px;
+            padding: 5px 10px;
+            font-weight: 600;
+            background-color: #ffc107;
+            border-color: #ffc107;
+            color: #343a40;
+        }
+
+    /* 4. Summary & Action Area Styling */
+    .summary-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        border-top: 2px solid #e9ecef; /* Clear separator */
+        margin-top: 20px;
+    }
+
+        .summary-actions h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f2f3f; /* Darker color for Total */
+            margin: 0;
+        }
+
+    /* 5. Form Element Sizing */
+    .form-select-lg {
+        max-width: 250px;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    /* 6. Checkout Button Styling */
+    .btn-checkout {
+        padding: 12px 35px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 8px;
+    }
+
+    /* 7. Simple Fade-in Animation */
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="cart-wrapper">
+    <h2 class="text-center mb-5 fw-bold text-dark">🛍️ Review Your Order</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <p class="lead">Your cart is currently empty. <a asp-action="Index" class="btn btn-primary btn-sm ms-2">Go to Menu</a></p>
+        </div>
+    }
+    else
+    {
+        <table class="table table-borderless cart-table">
+            <thead>
+                <tr>
+                    <th style="width: 40%;">Item Details</th>
+                    <th style="width: 20%;" class="text-center">Quantity</th>
+                    <th style="width: 15%;">Price</th>
+                    <th style="width: 15%;">SubTotal</th>
+                    <th style="width: 10%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @* **NOTE:** If your VM includes an image, you could add it here for UI value: <img src="..." width="50" class="rounded me-2"/> *@
+                            <span class="fw-bold">@item.Name</span>
+                        </td>
+
+                        <td class="text-center">
+                            @* **Functionality preserved: This form controls UpdateQuantity via POST reload.** *@
+                            <form asp-action="UpdateQuantity" method="post" class="quantity-form">
+                                <input type="hidden" name="id" value="@item.ItemId" />
+                                <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control" />
+                                <button type="submit" class="btn btn-sm btn-update ms-2">Update</button>
+                            </form>
+                        </td>
+
+                        <td>@item.Price.ToString("C")</td>
+
+                        <td>**@((item.Price * item.Quantity).ToString("C"))**</td>
+
+                        <td>
+                            @* **Functionality preserved: asp-action="Remove"** *@
+                            <a asp-action="Remove" asp-route-id="@item.ItemId" class="btn btn-sm btn-outline-danger">❌</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <hr class="mb-4" />
+
+        <form asp-controller="Cart" asp-action="Checkout" method="post">
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="mb-3">
+                        <label for="orderType" class="form-label fw-bold">Select Order Type:</label>
+                        <select id="orderType" name="orderType" class="form-select form-select-lg">
+                            <option value="">-- Choose Order Type --</option>
+                            <option value="Delivery">Delivery</option>
+                            <option value="DineIn">Dine In</option>
+                            <option value="Takeaway">Takeaway</option>
+                        </select>
+                    </div>
+
+                    <div id="addressField" class="mb-3" style="display:none;">
+                        <label class="form-label fw-bold">Delivery Address:</label>
+                        <input type="text" name="address" class="form-control form-control-lg" placeholder="Enter your delivery address" />
+                    </div>
+                </div>
+
+                <div class="col-md-5 d-flex align-items-end justify-content-end">
+                    <div class="summary-actions">
+                        <h3>Total: @ViewBag.Total.ToString("C")</h3>
+                        <button type="submit" class="btn btn-success btn-checkout ms-4">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Existing logic preserved to show/hide address field
+        document.getElementById("orderType").addEventListener("change", function () {
+            var addressField = document.getElementById("addressField");
+            addressField.style.display = this.value === "Delivery" ? "block" : "none";
+        });
+    </script>
+}

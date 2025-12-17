@@ -1,0 +1,251 @@
+﻿@* @model RestaurrantProject.ViewModels.AdminDashboardVM
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+ 
+
+<h2 class="dashboard-title text-center mb-4">🍽️ Admin Dashboard</h2>
+<p class="text-muted text-center mb-5">Manage your restaurant’s orders, menu, and customers</p>
+
+<div class="row text-center mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card p-4 shadow-sm bg-total">
+            <h4>Total Orders</h4>
+            <h2>@Model.TotalOrders</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card p-4 shadow-sm bg-pending">
+            <h4>Pending Orders</h4>
+            <h2>@Model.PendingOrders</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card p-4 shadow-sm bg-sales">
+            <h4>Total Sales</h4>
+            <h2>@Model.TotalSales.ToString("C")</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card p-4 shadow-sm bg-users">
+            <h4>Total Users</h4>
+            <h2>@Model.TotalUsers</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <a asp-controller="Order" asp-action="ManageOrders" class="btn btn-primary w-100 py-3">
+            📦 Manage Orders
+        </a>
+    </div>
+    <div class="col-md-6 mb-3">
+        <a asp-action="Create" asp-controller="Items" class="btn btn-primary w-100 py-3">
+            ➕ Create New Item
+        </a>
+    </div>
+    <div class="col-md-6 mb-3">
+        <a asp-action="Create" asp-controller="Category" class="btn btn-primary w-100 py-3">
+            🗂️ Create New Category
+        </a>
+    </div>
+    <div class="col-md-6 mb-3">
+        <a asp-action="GetAll" asp-controller="Category" class="btn btn-primary w-100 py-3">
+            📂 All Categories
+        </a>
+    </div>
+    <div class="col-md-6 mb-3">
+        <a asp-action="GetAll" asp-controller="Items" class="btn btn-primary w-100 py-3">
+            🍔 All Items
+        </a>
+    </div>
+</div>
+ *@
+
+@model RestaurrantProject.ViewModels.AdminDashboardVM
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    /* 1. Ensure Body Background is Applied */
+    html, body {
+        background-color: #f7f9fc; /* Very light blue-gray for the entire document */
+        min-height: 100vh; /* Ensures background covers the whole viewport */
+    }
+
+    /* 2. Container Padding Adjustment */
+    /* Remove default container background if any, and center content */
+    .dashboard-container {
+        animation: fadeIn 0.8s ease-out forwards;
+        background-color: transparent; /* Ensure container doesn't block body color */
+    }
+
+    /* 3. Card Styling (Metrics) */
+    .metric-card {
+        border: none;
+        border-radius: 12px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: default;
+        color: #fff;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-card h2 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-top: 10px;
+        }
+
+        .metric-card h4 {
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+    /* 4. Color Palette */
+    .bg-total {
+        background: linear-gradient(135deg, #4e73df, #224ebe);
+    }
+
+    .bg-pending {
+        background: linear-gradient(135deg, #f6c23e, #f2a818);
+    }
+
+    .bg-sales {
+        background: linear-gradient(135deg, #1cc88a, #0b9e6f);
+    }
+
+    .bg-users {
+        background: linear-gradient(135deg, #36b9cc, #1e92a2);
+    }
+
+    /* 5. Action Button Styling (Now inside a dedicated card) */
+    .action-btn-card {
+        border-radius: 12px;
+        padding: 30px; /* More internal space */
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05); /* Soft shadow */
+    }
+
+    .action-btn {
+        border-radius: 8px;
+        font-weight: 600;
+        text-align: left;
+        padding-left: 20px !important;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid #e0e6f0; /* Lighter border */
+        background-color: #ffffff;
+        color: #4e73df;
+    }
+
+        .action-btn:hover {
+            background-color: #f0f3f7; /* Very subtle hover background */
+            color: #224ebe;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+    /* 6. Fade-in Animation */
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* 7. Dashboard Header Styling */
+    .dashboard-header {
+        color: #2c3e50;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+    }
+</style>
+
+<div class="container py-5 dashboard-container">
+    <h2 class="dashboard-header text-center mb-1">🍽️ **Admin Dashboard**</h2>
+    <p class="text-secondary text-center mb-5">Quick overview and management tools for your restaurant</p>
+
+    <div class="row text-center mb-5">
+        @* Card logic remains unchanged to preserve functionality *@
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card p-4 shadow metric-card bg-total">
+                <h4>Total Orders</h4>
+                <h2>@Model.TotalOrders</h2>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card p-4 shadow metric-card bg-pending">
+                <h4>Pending Orders</h4>
+                <h2>@Model.PendingOrders</h2>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card p-4 shadow metric-card bg-sales">
+                <h4>Total Sales</h4>
+                <h2>@Model.TotalSales.ToString("C")</h2>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card p-4 shadow metric-card bg-users">
+                <h4>Total Users</h4>
+                <h2>@Model.TotalUsers</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card action-btn-card mb-5">
+        <h3 class="text-dark mb-4 border-bottom pb-2">🚀 **Quick Actions**</h3>
+        <div class="row">
+
+            @* Action button logic remains unchanged to preserve functionality *@
+            <div class="col-lg-4 col-md-6 mb-3">
+                <a asp-controller="Order" asp-action="ManageOrders" class="btn action-btn w-100 py-3">
+                    <i class="fas fa-boxes me-2"></i> 📦 **Manage Orders**
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-3">
+                <a asp-action="GetAll" asp-controller="Items" class="btn action-btn w-100 py-3">
+                    <i class="fas fa-hamburger me-2"></i> 🍔 **View All Items**
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-3">
+                <a asp-action="GetAll" asp-controller="Category" class="btn action-btn w-100 py-3">
+                    <i class="fas fa-layer-group me-2"></i> 📂 **View All Categories**
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-3">
+                <a asp-action="Create" asp-controller="Items" class="btn action-btn w-100 py-3">
+                    <i class="fas fa-plus-circle me-2"></i> ➕ Create New Item
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-3">
+                <a asp-action="Create" asp-controller="Category" class="btn action-btn w-100 py-3">
+                    <i class="fas fa-tags me-2"></i> 🗂️ Create New Category
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-3">
+                <a href="#" class="btn action-btn w-100 py-3 disabled">
+                    <i class="fas fa-chart-line me-2"></i> 📊 Reports (Coming Soon)
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

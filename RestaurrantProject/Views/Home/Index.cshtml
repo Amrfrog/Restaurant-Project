@@ -1,0 +1,419 @@
+﻿@* <a asp-action="GetAll" asp-controller="Items" class="btn btn-primary">All Items</a>
+<a asp-action="GetAll" asp-controller="Category" class="btn btn-primary">All Categories</a>
+<a asp-action="GetAll" asp-controller="Order" class="btn btn-primary">All Orders</a>
+
+@{
+    ViewData["Title"] = "Amr's Restaurant";
+    var images = new[]
+    {
+        "res1.jpg", "res2.jpg", "res3.jpg", "res6.jpg", "res7.jpg",
+        "res9.jpg", "res10.jpg", "res12.jpg", "res13.jpg",
+        "res14.jpg", "res17.jpg", "res18.jpg", "res19.jpg",
+        "res20.jpg", "res21.jpg"
+    };
+}
+
+<style>
+    /* 🌅 Hero Background */
+    body {
+        background: url('/images/res1.jpg') center center / cover no-repeat fixed;
+        min-height: 100vh;
+        color: white;
+        font-family: 'Segoe UI', sans-serif;
+        backdrop-filter: blur(3px);
+    }
+
+    /* 🖋 Overlay effect */
+    .overlay {
+        background-color: rgba(0, 0, 0, 0.6);
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+    }
+
+    /* ✨ Welcome section */
+    .hero-text {
+        text-align: center;
+        padding: 100px 20px 40px;
+        color: #fff;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+        background-color: white
+    }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+    /* 🍽 Carousel styles */
+    .carousel-container {
+        max-width: 1000px;
+        margin: 0 auto 60px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .carousel-item img {
+        height: 600px;
+        object-fit: cover;
+    }
+
+    /* Navigation buttons */
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        padding: 10px;
+    }
+
+    .carousel-indicators button {
+        background-color: #fff;
+    }
+
+    /* Responsive tweaks */
+    @@media (max-width: 768px) {
+        .hero-text h1 {
+            font-size: 2.2rem;
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+        }
+
+        .carousel-item img {
+            height: 400px;
+        }
+    }
+</style>
+
+<div class="overlay"></div>
+
+<!-- 🏠 Hero Section -->
+<div class="hero-text">
+    <p>Experience fine dining, fresh ingredients, and a warm atmosphere.</p>
+</div>
+
+<!-- 🍽 Carousel Section -->
+<div id="restaurantCarousel" class="carousel slide carousel-container" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        @for (int i = 0; i < images.Length; i++)
+        {
+            var active = i == 0 ? "active" : "";
+            var source = $"/images/{images[i]}";
+            <div class="carousel-item @active">
+                <img src="@source" class="d-block w-100" alt="Restaurant photo">
+            </div>
+        }
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+    <div class="carousel-indicators">
+        @for (int i = 0; i < images.Length; i++)
+        {
+            <button type="button" data-bs-target="#restaurantCarousel" data-bs-slide-to="@i"
+                    class="@(i == 0 ? "active" : "")" aria-current="true" aria-label="Slide @(i + 1)"></button>
+        }
+    </div>
+</div>
+
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold">Welcome to MyRestaurant 🍽️</h1>
+    <p class="lead text-muted mb-4">Order your favorite meals online easily and quickly!</p>
+
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+        <a asp-controller="Items" asp-action="GetAll" class="btn btn-primary btn-lg px-4">
+            🍔 View All Items
+        </a>
+
+        <a asp-controller="Category" asp-action="GetAll" class="btn btn-warning btn-lg px-4 text-dark">
+            📂 View Categories
+        </a>
+        @if (User.IsInRole("Customer"))
+        {
+            <a asp-controller="Order" asp-action="MyOrders" class="btn btn-success btn-lg px-4">
+                🛒 My Orders
+        </a>
+        }
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-danger btn-lg px-4">
+                ⚙️ Admin Dashboard
+            </a>
+        }
+    </div>
+</div>
+
+<!-- Optional: Hero image or banner -->
+<div class="text-center mt-5">
+    <img src="~/images/restaurant-banner.jpg" alt="Restaurant Banner" class="img-fluid rounded shadow" style="max-width: 80%;">
+</div>
+
+<style>
+    .btn:hover {
+        transform: scale(1.05);
+        transition: 0.2s ease;
+    }
+</style> *@
+
+@{
+    ViewData["Title"] = "Amr's Restaurant";
+    var images = new[]
+    {
+        "res1.jpg", "res2.jpg", "res3.jpg", "res6.jpg", "res7.jpg",
+        "res9.jpg", "res10.jpg", "res12.jpg", "res13.jpg",
+        "res14.jpg", "res17.jpg", "res18.jpg", "res19.jpg",
+        "res20.jpg", "res21.jpg"
+    };
+}
+
+<!-- Custom Styles for a Premium Restaurant Look -->
+<style>
+    /* 1. Base Styles & Typography */
+    html, body {
+        background-color: #1a1a1a; /* Dark background for a luxury feel */
+        color: #e0e0e0; /* Light gray text */
+        font-family: 'Georgia', serif; /* More elegant font */
+        min-height: 100vh;
+    }
+
+    /* 2. Hero Section Styling */
+    .hero-section {
+        /* Use the first image as a large, focused hero background */
+        background: url('/images/res1.jpg') center center / cover no-repeat;
+        height: 80vh; /* Full viewport height for impact */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    /* Dark overlay for text contrast */
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.75);
+    }
+
+    /* Content on top of the overlay */
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        color: white;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.9);
+    }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif; /* Elegant display font */
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #D4AF37; /* Gold accent color */
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+    /* 3. Global Button Styling (Premium Look) */
+    .btn-premium {
+        border-radius: 5px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        padding: 15px 35px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-transform: uppercase;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        }
+
+    /* Primary CTA Button - Gold/Black */
+    .btn-gold {
+        background-color: #D4AF37;
+        color: #1a1a1a;
+        border: none;
+    }
+
+        .btn-gold:hover {
+            background-color: #e8c75e;
+            color: #1a1a1a;
+        }
+
+    /* Secondary Button - Outline White */
+    .btn-outline-light-premium {
+        background-color: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+
+        .btn-outline-light-premium:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: #D4AF37;
+        }
+
+    /* 4. Carousel/Gallery Styling */
+    .gallery-container {
+        max-width: 1200px;
+        margin: 50px auto 80px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .carousel-item img {
+        height: 650px;
+        object-fit: cover;
+    }
+
+    /* 5. Section Header */
+    .section-header {
+        font-family: 'Playfair Display', serif;
+        color: #D4AF37;
+        font-weight: 700;
+        margin-bottom: 50px;
+        position: relative;
+    }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: #D4AF37;
+            margin: 10px auto 0;
+        }
+
+    /* Responsive tweaks */
+    @@media (max-width: 992px) {
+        .hero-section {
+            height: 60vh;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+        }
+
+        .carousel-item img {
+            height: 450px;
+        }
+
+        .btn-premium {
+            padding: 12px 25px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<!-- 1. FULLSCREEN HERO SECTION (New Structure) -->
+<div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="animate__animated animate__fadeInDown">Amr's Restaurant</h1>
+        <p class="animate__animated animate__fadeInUp">Experience fine dining, fresh ingredients, and a warm atmosphere.</p>
+
+        <!-- CTA BUTTONS -->
+        <div class="d-flex justify-content-center gap-4">
+            <a asp-controller="Items" asp-action="GetAll" class="btn btn-gold btn-premium animate__animated animate__bounceIn">
+                View Our Full Menu 🍽️
+            </a>
+
+            <!-- Placeholder reservation link - functional link remains untouched -->
+            <a href="#" class="btn btn-outline-light-premium btn-premium animate__animated animate__bounceIn">
+                Book a Table
+            </a>
+        </div>
+    </div>
+</div>
+
+
+<!-- 2. GALLERY/CAROUSEL SECTION -->
+<div class="container-fluid py-5" style="background-color: #1a1a1a;">
+    <h2 class="text-center section-header">Gallery of Our Venue</h2>
+
+    <!-- 🍽 Carousel Section -->
+    <div id="restaurantCarousel" class="carousel slide gallery-container" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            @for (int i = 0; i < images.Length; i++)
+            {
+                var active = i == 0 ? "active" : "";
+                var source = $"/images/{images[i]}";
+                <div class="carousel-item @active">
+                    <img src="@source" class="d-block w-100" alt="Restaurant photo">
+                </div>
+            }
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+        <div class="carousel-indicators">
+            @for (int i = 0; i < images.Length; i++)
+            {
+                <button type="button" data-bs-target="#restaurantCarousel" data-bs-slide-to="@i"
+                        class="@(i == 0 ? "active" : "")" aria-current="true" aria-label="Slide @(i + 1)"></button>
+            }
+        </div>
+    </div>
+</div>
+
+
+<!-- 3. SECONDARY ACTIONS SECTION -->
+<div class="container py-5 text-center">
+    <h2 class="section-header">Quick Access & Management</h2>
+    <p class="lead text-secondary mb-5">Quickly jump to key sections of the restaurant application.</p>
+
+    <div class="d-flex justify-content-center flex-wrap gap-4">
+        <!-- Main Customer Action -->
+        <a asp-controller="Items" asp-action="GetAll" class="btn btn-gold btn-premium">
+            <i class="fas fa-utensils me-2"></i> View Full Menu
+        </a>
+
+        <!-- Secondary Customer Action -->
+        <a asp-controller="Category" asp-action="GetAll" class="btn btn-outline-light-premium btn-premium">
+            <i class="fas fa-list-alt me-2"></i> Browse Categories
+        </a>
+
+        <!-- Conditional Customer Order Link -->
+        @if (User.IsInRole("Customer"))
+        {
+            <a asp-controller="Order" asp-action="MyOrders" class="btn btn-premium" style="background-color: #8B4513; color: white;">
+                <i class="fas fa-shopping-basket me-2"></i> My Orders
+            </a>
+        }
+
+        <!-- Conditional Admin Link -->
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-premium" style="background-color: #A52A2A; color: white;">
+                <i class="fas fa-cogs me-2"></i> Admin Dashboard
+            </a>
+        }
+    </div>
+</div>

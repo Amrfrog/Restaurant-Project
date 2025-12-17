@@ -1,0 +1,9 @@
+﻿@model dynamic
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+}
+
+<a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info">Details</a>
